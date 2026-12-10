@@ -20,7 +20,6 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - run: npm install
-      - run: npx appium driver install uiautomator2
       - name: Run tests on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
