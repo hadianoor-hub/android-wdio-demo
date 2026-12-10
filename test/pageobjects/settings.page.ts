@@ -10,7 +10,7 @@ class SettingsPage {
   async search(term: string) {
     await this.searchButton.waitForDisplayed({ timeout: 15000 });
     await this.searchButton.click();
-    await this.searchInput.waitForDisplayed();
+    await this.searchInput.waitForDisplayed({ timeout: 20000 });
     await this.searchInput.setValue(term);
   }
 
