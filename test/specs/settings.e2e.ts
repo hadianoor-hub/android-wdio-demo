@@ -13,10 +13,9 @@ describe('Android Settings app (smoke and navigation)', () => {
     await expect(SettingsPage.searchButton).toBeDisplayed();
   });
 
-  it('finds a network setting via search', async () => {
-    await SettingsPage.search('Wi');
-    // Label differs by Android version: "Wi-Fi" or "Internet"
-    await expect(SettingsPage.byText('Wi')).toBeDisplayed();
+  it('opens Network & internet and shows the Airplane mode setting', async () => {
+    await SettingsPage.scrollToAndClick('Network');
+    await expect(SettingsPage.byText('Airplane mode')).toBeDisplayed();
   });
 
   it('opens the About screen and shows the Android version', async () => {
